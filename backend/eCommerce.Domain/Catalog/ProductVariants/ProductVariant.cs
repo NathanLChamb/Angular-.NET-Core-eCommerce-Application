@@ -12,11 +12,17 @@ namespace eCommerce.Domain.Catalog.ProductVariants
         public uint Version { get; set; }
         public Sku Sku { get; private set; }
         public StockQuantity StockQuantity { get; private set; }
-        public Price? Price { get; private set; }
+        public Price Price { get; private set; }
         public IReadOnlyCollection<OptionValue> OptionValues => _optionValues;
         public IReadOnlyList<Picture> Pictures => _pictures;
-        public ProductVariant(Sku sku, Price price, StockQuantity stockQuantity,
-            IEnumerable<OptionValue> optionValues, IEnumerable<Picture>? pictures = null)
+
+        #region Constructors
+        public ProductVariant(
+            Sku sku, 
+            Price price, 
+            StockQuantity stockQuantity,
+            IEnumerable<OptionValue> optionValues, 
+            IEnumerable<Picture>? pictures = null)
         {
             Sku = sku;
             Price = price;
@@ -27,10 +33,26 @@ namespace eCommerce.Domain.Catalog.ProductVariants
                 AddOptionValue(optionValue);
             }
 
-            _pictures.AddRange(pictures ?? []);
+            foreach (var picture in pictures ?? [])
+            {
+                AddPicture(picture);
+            }
+        }
+        internal ProductVariant(
+            int id,
+            Sku sku,
+            Price price,
+            StockQuantity stockQuantity,
+            IEnumerable<OptionValue> optionValues,
+            IEnumerable<Picture>? pictures = null)
+            : this(sku, price, stockQuantity, optionValues, pictures)
+        {
+            Id = id;
         }
         private ProductVariant() { }
+        #endregion
 
+        #region Option Value Management
         public void AddOptionValue(OptionValue optionValue)
         {
             if (_optionValues.Contains(optionValue)) throw new InvalidOperationException(
@@ -51,6 +73,32 @@ namespace eCommerce.Domain.Catalog.ProductVariants
                 AddOptionValue(optionValue);
             }
         }
+        #endregion
+
+        #region Pictures Management
+        public void AddPicture(Picture picture)
+        {
+            _pictures.Add(picture);
+        }
+        public void ReplacePictures(IEnumerable<Picture> pictures)
+        {
+            _pictures.Clear();
+            
+            foreach (var picture in pictures)
+            {
+                AddPicture(picture);
+            }
+        }
+        #endregion
+
+        #region Sku Management
+        public void ChangeSku(Sku sku)
+        {
+            Sku = sku;
+        }
+        #endregion
+
+        #region Stock Quantity Management
         public void SetStockQuantity(StockQuantity quantity)
         {
             StockQuantity = quantity;
@@ -59,24 +107,18 @@ namespace eCommerce.Domain.Catalog.ProductVariants
         {
             StockQuantity = StockQuantity.Add(quantity);
         }
-        public void DecreaseStock(StockQuantity quantity) 
+        public void DecreaseStock(StockQuantity quantity)
         {
             StockQuantity = StockQuantity.Subtract(quantity);
         }
+        #endregion
+
+        #region Price Management
         public void SetPrice(Price price)
         {
             Price = price;
         }
-
-        public void ChangeSku(Sku sku)
-        {
-            Sku = sku;
-        }
-
-        public void AddPicture(Picture picture)
-        {
-            _pictures.Add(picture);
-        }
+        #endregion
 
         public void Update(Sku sku, Price price, StockQuantity stockQuantity,
             IEnumerable<OptionValue> optionValues, IEnumerable<Picture> pictures)
@@ -85,14 +127,8 @@ namespace eCommerce.Domain.Catalog.ProductVariants
             Price = price;
             StockQuantity = stockQuantity;
 
-            _optionValues.Clear();
-            foreach (var optionValue in optionValues)
-            {
-                AddOptionValue(optionValue);
-            }
-
-            _pictures.Clear();
-            _pictures.AddRange(pictures);
+            ReplaceOptionValues(optionValues);
+            ReplacePictures(pictures);
         }
     }
 }

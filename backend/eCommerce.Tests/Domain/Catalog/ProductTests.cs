@@ -3,7 +3,7 @@ using eCommerce.Domain.Catalog.Options;
 using eCommerce.Domain.Catalog.Products;
 using eCommerce.Domain.Catalog.Products.ProductValueObjects;
 
-namespace eCommerce.Tests.Application.Catalog.Products
+namespace eCommerce.Tests.Domain.Catalog
 {
     public class ProductTests
     {
@@ -37,7 +37,7 @@ namespace eCommerce.Tests.Application.Catalog.Products
 
             Assert.Equal(description, product.Description);
         }
-        
+
         [Fact]
         public void RemoveDescription_WithExistingDescription_RemovesDescription()
         {
@@ -114,34 +114,34 @@ namespace eCommerce.Tests.Application.Catalog.Products
         [Fact]
         public void AddVariant_WithValidVariant_AddsVariant()
         {
-            
+
         }
         [Fact]
         public void AddVariant_WhenAlreadyExists_ThrowsInvalidOperationException()
         {
-            
+
         }
         [Fact]
         public void RemoveVariant_WhenExisting_RemovesVariant()
         {
-            
+
         }
 
         [Fact]
         public void Product_WithVariantsContainingValueForEveryOption_AddsVariants()
         {
-            
+
         }
         [Fact]
         public void Product_AddVariant_WhenVariantIsMissingOptionValue_ThrowsInvalidOperationException()
         {
-            
+
         }
 
         [Fact]
         public void Product_AddVariants_WithMultipleValuesFromOneOption_ThrowsInvalidOperationException()
         {
-            
+
         }
     }
 }

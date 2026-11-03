@@ -3,7 +3,7 @@ using MediatR;
 
 namespace eCommerce.Application.Features.Categories.Queries.GetCategoryById
 {
-    public record GetCategoryToEditQuery(
+    public record GetCategoryByIdQuery(
         int Id
     ) : IRequest<CategoryResponse>;
 }

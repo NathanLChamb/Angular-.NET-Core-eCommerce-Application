@@ -15,9 +15,6 @@ namespace eCommerce.Infrastructure.Persistence.Configurations
             builder.HasIndex("ProductId", "Sku")
                 .IsUnique();
 
-            builder.HasIndex(pv => pv.Sku)
-                .IsUnique();
-
             builder.Property(x => x.Version)
                 .IsRowVersion();
 

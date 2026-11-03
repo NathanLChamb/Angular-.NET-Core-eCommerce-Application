@@ -10,10 +10,9 @@
 
             Value = value;
         }
-
         public StockQuantity Add(StockQuantity quantity)
         {
-            return new StockQuantity(Value + quantity.Value);
+            return new StockQuantity(checked(Value + quantity.Value));
         }
         public StockQuantity Subtract(StockQuantity quantity)
         {

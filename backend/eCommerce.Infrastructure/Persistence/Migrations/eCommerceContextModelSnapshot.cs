@@ -357,9 +357,6 @@ namespace eCommerce.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Sku")
-                        .IsUnique();
-
                     b.HasIndex("ProductId", "Sku")
                         .IsUnique();
 
@@ -768,7 +765,8 @@ namespace eCommerce.Infrastructure.Persistence.Migrations
 
                     b.Navigation("Pictures");
 
-                    b.Navigation("Price");
+                    b.Navigation("Price")
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("eCommerce.Domain.Catalog.Products.Product", b =>

@@ -9,7 +9,7 @@ namespace eCommerce.Application.Features.Categories.Queries.GetAllCategories
     public class GetAllCategoriesHandler : IRequestHandler<GetAllCategoriesQuery, PagedResult<CategoryResponse>>
     {
         private readonly ICategoryQueries _queries;
-        public GetAllCategoriesHandler(ICategoryQueries queries, IUnitOfWork unitOfWork)
+        public GetAllCategoriesHandler(ICategoryQueries queries)
         {
             _queries = queries;
         }

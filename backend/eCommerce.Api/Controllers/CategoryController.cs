@@ -32,7 +32,7 @@ namespace eCommerce.Api.Controllers
         [HttpGet("{id}")]
         public async Task<ActionResult<CategoryResponse?>> GetCategoryToEdit(int id)
         {
-            var category = await _mediator.Send(new GetCategoryToEditQuery(id));
+            var category = await _mediator.Send(new GetCategoryByIdQuery(id));
             return Ok(category);
         }
         [Authorize(Roles = Roles.Admin)]

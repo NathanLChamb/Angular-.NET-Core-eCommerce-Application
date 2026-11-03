@@ -1,7 +1,6 @@
-﻿using eCommerce.Domain.Catalog.Categories;
-using eCommerce.Domain.Catalog.Options;
+﻿using eCommerce.Domain.Catalog.Options;
 
-namespace eCommerce.Tests.Catalog.Options
+namespace eCommerce.Tests.Domain.Catalog
 {
     public class OptionValueTests
     {

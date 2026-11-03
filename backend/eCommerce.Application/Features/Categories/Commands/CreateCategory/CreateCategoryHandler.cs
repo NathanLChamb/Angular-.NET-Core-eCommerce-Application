@@ -1,7 +1,6 @@
 ﻿using eCommerce.Application.Features.Categories.DTOs;
 using eCommerce.Application.Features.Categories.Mappings;
 using eCommerce.Application.Interfaces;
-using eCommerce.Application.Interfaces.Queries;
 using eCommerce.Application.Interfaces.Repositories;
 using eCommerce.Domain.Catalog.Categories;
 using MediatR;
@@ -12,7 +11,7 @@ namespace eCommerce.Application.Features.Categories.Commands.CreateCategory
     {
         private readonly ICategoryRepository _categories;
         private readonly IUnitOfWork _unitOfWork;
-        public CreateCategoryHandler(ICategoryRepository categories, ICategoryQueries queries, IUnitOfWork unitOfWork)
+        public CreateCategoryHandler(ICategoryRepository categories, IUnitOfWork unitOfWork)
         {
             _categories = categories;
             _unitOfWork = unitOfWork;

@@ -1,6 +1,6 @@
 ﻿using eCommerce.Domain.Catalog.Categories;
 
-namespace eCommerce.Tests.Application.Catalog.Categories
+namespace eCommerce.Tests.Domain.Catalog
 {
     public class CategoryTests
     {

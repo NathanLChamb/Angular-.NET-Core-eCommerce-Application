@@ -10,7 +10,6 @@
 
             Value = value.Trim().ToUpperInvariant();
         }
-
         public override string ToString() => Value;
     }
 }

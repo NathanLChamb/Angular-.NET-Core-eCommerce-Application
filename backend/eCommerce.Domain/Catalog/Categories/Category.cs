@@ -10,6 +10,13 @@
 
             Name = validatedName;
         }
+        internal Category(int id, string name)
+        {
+            var validatedName = ValidateName(name);
+
+            Id = id;
+            Name = validatedName;
+        }
 
         public void Rename(string name)
         {

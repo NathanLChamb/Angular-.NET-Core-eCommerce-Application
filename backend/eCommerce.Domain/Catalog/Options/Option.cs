@@ -8,8 +8,19 @@
         public IReadOnlyCollection<OptionValue> Values => _values;
         public Option(string name)
         {
-            if (string.IsNullOrWhiteSpace(name)) throw new ArgumentException("Option name cannot be empty", nameof(name));
+            if (string.IsNullOrWhiteSpace(name)) 
+                throw new ArgumentException(
+                    "Option name cannot be empty", nameof(name));
 
+            Name = name.Trim();
+        }
+        internal Option(int id, string name)
+        {
+            if (string.IsNullOrWhiteSpace(name)) 
+                throw new ArgumentException(
+                    "Option name cannot be empty", nameof(name));
+
+            Id = id;
             Name = name.Trim();
         }
 

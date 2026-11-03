@@ -1,6 +1,6 @@
 ﻿using eCommerce.Domain.Catalog.Options;
 
-namespace eCommerce.Tests.Catalog.Options
+namespace eCommerce.Tests.Domain.Catalog
 {
     public class OptionTests
     {

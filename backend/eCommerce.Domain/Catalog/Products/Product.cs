@@ -24,8 +24,14 @@ namespace eCommerce.Domain.Catalog.Products
             Name = name;
             Description = Description.None;
         }
+        internal Product(int id, Name name)
+        {
+            Id = id;
+            Name = name;
+            Description = Description.None;
+        }
         private Product() { }
-
+        
         public void Rename(Name name)
         {
             Name = name;
@@ -175,7 +181,10 @@ namespace eCommerce.Domain.Catalog.Products
 
         public void AddVariants(IEnumerable<ProductVariant> variants)
         {
-            _variants.AddRange(variants);
+            foreach (var variant in variants)
+            {
+                AddVariant(variant);
+            }
         }
         public void UpdateVariant(int variantId, Sku sku, Price price, StockQuantity stockQuantity,
             IEnumerable<OptionValue> optionValues, IEnumerable<Picture> pictures)

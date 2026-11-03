@@ -45,9 +45,7 @@ namespace eCommerce.Tests.Persistence
 
             product.AddOption(option);
 
-            var variant = new ProductVariant(new Sku("TEST-SHIRT-RED"), new Price(0.01m), new StockQuantity(1), [new OptionValue("value")]);
-
-            variant.AddOptionValue(red);
+            var variant = new ProductVariant(new Sku("TEST-SHIRT-RED"), new Price(0.01m), new StockQuantity(1), [red]);
 
             product.AddVariant(variant);
 
@@ -84,9 +82,8 @@ namespace eCommerce.Tests.Persistence
 
             product.AddOption(option);
 
-            var variant = new ProductVariant(new Sku("TEST-SHIRT-RED"), new Price(0.01m), new StockQuantity(1), [new OptionValue("value")]);
+            var variant = new ProductVariant(new Sku("TEST-SHIRT-RED"), new Price(0.01m), new StockQuantity(1), [red]);
 
-            variant.AddOptionValue(red);
             product.AddVariant(variant);
 
             context.Options.Add(option);
