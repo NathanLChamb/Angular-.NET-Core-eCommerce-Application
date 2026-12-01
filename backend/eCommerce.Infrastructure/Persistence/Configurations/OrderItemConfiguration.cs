@@ -1,5 +1,4 @@
 ﻿using eCommerce.Domain.Order;
-using eCommerce.Domain.Products.ProductVariants;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -54,11 +53,6 @@ namespace eCommerce.Infrastructure.Persistence.Configurations
                 .IsRequired();
 
             builder.Ignore(i => i.LineTotal);
-
-            builder.HasOne<ProductVariant>()
-                .WithMany()
-                .HasForeignKey(i => i.ProductVariantId)
-                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

@@ -207,8 +207,6 @@ namespace eCommerce.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ProductVariantId");
-
                     b.HasIndex("CartId", "ProductVariantId")
                         .IsUnique();
 
@@ -334,8 +332,6 @@ namespace eCommerce.Infrastructure.Persistence.Migrations
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("ProductVariantId");
 
                     b.HasIndex("OrderId", "ProductVariantId");
 
@@ -529,12 +525,6 @@ namespace eCommerce.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("eCommerce.Domain.Products.ProductVariants.ProductVariant", null)
-                        .WithMany()
-                        .HasForeignKey("ProductVariantId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
                     b.OwnsOne("eCommerce.Domain.Carts.ValueObjects.ProductSnapshot", "Product", b1 =>
                         {
                             b1.Property<int>("CartItemId")
@@ -651,12 +641,6 @@ namespace eCommerce.Infrastructure.Persistence.Migrations
                         .WithMany("Items")
                         .HasForeignKey("OrderId")
                         .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("eCommerce.Domain.Products.ProductVariants.ProductVariant", null)
-                        .WithMany()
-                        .HasForeignKey("ProductVariantId")
-                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.OwnsOne("eCommerce.Domain.Carts.ValueObjects.ProductSnapshot", "Product", b1 =>

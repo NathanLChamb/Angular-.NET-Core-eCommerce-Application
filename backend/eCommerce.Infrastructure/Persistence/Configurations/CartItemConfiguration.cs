@@ -1,5 +1,4 @@
 ﻿using eCommerce.Domain.Carts;
-using eCommerce.Domain.Products.ProductVariants;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -51,11 +50,6 @@ namespace eCommerce.Infrastructure.Persistence.Configurations
             });
 
             builder.Ignore(i => i.TotalPrice);
-
-            builder.HasOne<ProductVariant>()
-                .WithMany()
-                .HasForeignKey(i => i.ProductVariantId)
-                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

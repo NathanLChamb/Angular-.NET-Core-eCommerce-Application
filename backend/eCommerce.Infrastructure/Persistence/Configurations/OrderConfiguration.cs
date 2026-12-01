@@ -49,7 +49,6 @@ namespace eCommerce.Infrastructure.Persistence.Configurations
                 .HasForeignKey("OrderId")
                 .IsRequired()
                 .OnDelete(DeleteBehavior.Cascade);
-
             builder.Navigation(o => o.Items)
                 .HasField("_items");
 
