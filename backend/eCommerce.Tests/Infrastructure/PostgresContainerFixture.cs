@@ -40,9 +40,6 @@ namespace eCommerce.Tests.Infrastructure
             services.AddDbContext<eCommerceContext>(options =>
                 options.UseNpgsql(ConnectionString));
 
-            services.AddScoped<IeCommerceContext>(sp =>
-                sp.GetRequiredService<eCommerceContext>());
-
             services.AddLogging();
 
             services.AddScoped<ITransactionManager, TransactionManager>();

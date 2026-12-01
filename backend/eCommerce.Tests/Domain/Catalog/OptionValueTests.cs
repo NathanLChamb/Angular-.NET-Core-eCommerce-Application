@@ -1,4 +1,4 @@
-﻿using eCommerce.Domain.Catalog.Options;
+﻿using eCommerce.Domain.Options;
 
 namespace eCommerce.Tests.Domain.Catalog
 {

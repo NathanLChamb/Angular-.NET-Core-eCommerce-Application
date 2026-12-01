@@ -2,8 +2,8 @@
 using eCommerce.Application.Features.Products.Commands.DeleteProduct;
 using eCommerce.Application.Interfaces;
 using eCommerce.Application.Interfaces.Repositories;
-using eCommerce.Domain.Catalog.Products;
-using eCommerce.Domain.Catalog.Products.ProductValueObjects;
+using eCommerce.Domain.Products;
+using eCommerce.Domain.Products.ProductValueObjects;
 using FakeItEasy;
 
 namespace eCommerce.Tests.Application.Catalog.Products

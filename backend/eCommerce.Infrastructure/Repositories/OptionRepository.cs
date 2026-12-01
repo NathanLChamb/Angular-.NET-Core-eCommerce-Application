@@ -1,5 +1,5 @@
 ﻿using eCommerce.Application.Interfaces.Repositories;
-using eCommerce.Domain.Catalog.Options;
+using eCommerce.Domain.Options;
 using eCommerce.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 

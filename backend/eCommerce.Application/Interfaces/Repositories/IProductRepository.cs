@@ -1,4 +1,4 @@
-﻿using eCommerce.Domain.Catalog.Products;
+﻿using eCommerce.Domain.Products;
 
 namespace eCommerce.Application.Interfaces.Repositories
 {

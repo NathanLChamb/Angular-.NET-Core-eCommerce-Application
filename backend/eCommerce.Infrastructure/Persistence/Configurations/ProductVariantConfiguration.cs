@@ -1,6 +1,6 @@
-﻿using eCommerce.Domain.Catalog.Options;
-using eCommerce.Domain.Catalog.ProductVariants;
-using eCommerce.Domain.Catalog.ProductVariants.ProductVariantValueObjects;
+﻿using eCommerce.Domain.Options;
+using eCommerce.Domain.Products.ProductVariants;
+using eCommerce.Domain.Products.ProductVariants.ValueObjects;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -41,25 +41,10 @@ namespace eCommerce.Infrastructure.Persistence.Configurations
                     .IsRequired();
             });
 
-            builder.HasMany(pv => pv.OptionValues)
-                .WithMany()
-                .UsingEntity<Dictionary<string, object>>("ProductVariantOptionValues",
-                    optionValue => optionValue
-                        .HasOne<OptionValue>()
-                        .WithMany()
-                        .HasForeignKey("OptionValueId")
-                        .OnDelete(DeleteBehavior.Cascade),
-                    variant => variant
-                        .HasOne<ProductVariant>()
-                        .WithMany()
-                        .HasForeignKey("ProductVariantId")
-                        .OnDelete(DeleteBehavior.Cascade),
-                    join =>
-                    {
-                        join.HasKey("ProductVariantId", "OptionValueId");
-                    });
-            builder.Navigation(pv => pv.OptionValues)
-                .HasField("_optionValues");
+            builder.Property(pv => pv.OptionValueIds)
+                .HasField("_optionValueIds")
+                .HasColumnType("integer[]")
+                .UsePropertyAccessMode(PropertyAccessMode.Field);
 
             builder.OwnsMany(
                 pv => pv.Pictures,

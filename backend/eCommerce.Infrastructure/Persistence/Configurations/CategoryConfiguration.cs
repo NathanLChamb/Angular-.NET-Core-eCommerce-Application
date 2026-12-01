@@ -1,4 +1,4 @@
-﻿using eCommerce.Domain.Catalog.Categories;
+﻿using eCommerce.Domain.Categories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

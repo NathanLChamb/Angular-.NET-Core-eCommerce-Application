@@ -1,7 +1,7 @@
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { ProductService } from '../product-service';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { ProductSearchFilter, ProductSort } from '../models';
+import { ProductResponse, ProductSearchFilter, ProductSort } from '../models';
 import { EMPTY } from 'rxjs';
 import { CartService } from '../../cart/cart-service';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -126,7 +126,9 @@ export class ProductDetails {
           }
         }
 
-        this.selectedOptions.set(selections);
+        if (selections.size > 0) {
+          this.selectedOptions.set(selections);
+        }
       });
     }
 
@@ -150,5 +152,25 @@ export class ProductDetails {
       );
 
     });
+  }
+
+  protected getAvailableOptionValues(
+  optionId: number,
+  product: ProductResponse
+  ) {
+    const availableValueIds = new Set(
+      product.productVariants.flatMap(variant =>
+        variant.optionValues
+          .filter(value => {
+            // Find the option value's owning option.
+            return true;
+          })
+          .map(value => value.id)
+      )
+    );
+
+    return product.options
+      .find(option => option.id === optionId)
+      ?.optionValues.filter(value => availableValueIds.has(value.id)) ?? [];
   }
 }

@@ -2,8 +2,9 @@
 using eCommerce.Application.Features.Options.Commands.UpdateOption;
 using eCommerce.Application.Features.Options.DTOs;
 using eCommerce.Application.Interfaces;
+using eCommerce.Application.Interfaces.Queries;
 using eCommerce.Application.Interfaces.Repositories;
-using eCommerce.Domain.Catalog.Options;
+using eCommerce.Domain.Options;
 using FakeItEasy;
 
 namespace eCommerce.Tests.Application.Catalog.Options
@@ -11,15 +12,18 @@ namespace eCommerce.Tests.Application.Catalog.Options
     public class UpdateOptionCommandTests
     {
         private readonly IOptionRepository _repository;
+        private readonly IOptionQueries _queries;
         private readonly IUnitOfWork _unitOfWork;
         private readonly UpdateOptionHandler _handler;
 
         public UpdateOptionCommandTests()
         {
             _repository = A.Fake<IOptionRepository>();
+            _queries = A.Fake<IOptionQueries>();
             _unitOfWork = A.Fake<IUnitOfWork>();
             _handler = new UpdateOptionHandler(
                 _repository,
+                _queries,
                 _unitOfWork);
         }
 

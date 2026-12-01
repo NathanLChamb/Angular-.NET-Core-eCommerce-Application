@@ -1,6 +1,7 @@
 ﻿using eCommerce.Application.Features.Categories.DTOs;
 using eCommerce.Application.Interfaces.Queries;
 using eCommerce.Application.Shared;
+using eCommerce.Domain.Categories;
 using eCommerce.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
@@ -53,6 +54,33 @@ namespace eCommerce.Infrastructure.Queries
                     Name = c.Name
                 })
                 .FirstOrDefaultAsync(ct);
+        }
+
+        public async Task<IReadOnlyCollection<Category>> GetByIdsAsync(
+            IEnumerable<int> ids,
+            CancellationToken ct)
+        {
+            ArgumentNullException.ThrowIfNull(ids);
+
+            var categoryIds = ids.Distinct().ToList();
+
+            return await _context.Categories
+                .AsNoTracking()
+                .Where(o => categoryIds.Contains(o.Id))
+                .ToListAsync(ct);
+        }
+
+        public async Task<bool> NameIsDuplicateAsync(
+            string name,
+            int? excludeCategoryId = null)
+        {
+            var query = _context.Categories
+                .Where(c => c.Name == name);
+
+            if (excludeCategoryId.HasValue)
+                query = query.Where(c => c.Id != excludeCategoryId.Value);
+
+            return await query.AnyAsync();
         }
     }
 }

@@ -27,10 +27,6 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddApplication();
 
-builder.Services.AddScoped<IeCommerceContext>(provider =>
-    provider.GetRequiredService<eCommerceContext>());
-
-
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())

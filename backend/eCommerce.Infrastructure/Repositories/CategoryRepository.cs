@@ -1,5 +1,5 @@
 ﻿using eCommerce.Application.Interfaces.Repositories;
-using eCommerce.Domain.Catalog.Categories;
+using eCommerce.Domain.Categories;
 using Microsoft.EntityFrameworkCore;
 
 namespace eCommerce.Infrastructure.Persistence.Repositories

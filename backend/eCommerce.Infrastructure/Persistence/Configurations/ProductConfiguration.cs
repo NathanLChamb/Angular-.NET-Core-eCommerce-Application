@@ -1,6 +1,6 @@
-﻿using eCommerce.Domain.Catalog.Categories;
-using eCommerce.Domain.Catalog.Options;
-using eCommerce.Domain.Catalog.Products;
+﻿using eCommerce.Domain.Categories;
+using eCommerce.Domain.Options;
+using eCommerce.Domain.Products;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -26,45 +26,15 @@ namespace eCommerce.Infrastructure.Persistence.Configurations
                     .IsRequired(false);
             });
 
-            builder.HasMany(p => p.Categories)
-                .WithMany()
-                .UsingEntity<Dictionary<string, object>>("ProductCategories",
-                    category => category
-                        .HasOne<Category>()
-                        .WithMany()
-                        .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Cascade),
-                    product => product
-                        .HasOne<Product>()
-                        .WithMany()
-                        .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade),
-                    join =>
-                    {
-                        join.HasKey("ProductId", "CategoryId");
-                    });
-            builder.Navigation(p => p.Categories)
-                .HasField("_categories");
+            builder.Property(p => p.CategoryIds)
+                .HasField("_categoryIds")
+                .HasColumnType("integer[]")
+                .UsePropertyAccessMode(PropertyAccessMode.Field);
 
-            builder.HasMany(p => p.Options)
-                .WithMany()
-                .UsingEntity<Dictionary<string, object>>("ProductOptions",
-                    option => option
-                        .HasOne<Option>()
-                        .WithMany()
-                        .HasForeignKey("OptionId")
-                        .OnDelete(DeleteBehavior.Cascade),
-                    product => product
-                        .HasOne<Product>()
-                        .WithMany()
-                        .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade),
-                    join =>
-                    {
-                        join.HasKey("ProductId", "OptionId");
-                    });
-            builder.Navigation(p => p.Options)
-                .HasField("_options");
+            builder.Property(p => p.OptionIds)
+                .HasField("_optionIds")
+                .HasColumnType("integer[]")
+                .UsePropertyAccessMode(PropertyAccessMode.Field);
 
             builder.HasMany(p => p.Variants)
                 .WithOne()
@@ -72,7 +42,8 @@ namespace eCommerce.Infrastructure.Persistence.Configurations
                 .IsRequired()
                 .OnDelete(DeleteBehavior.Cascade);
             builder.Navigation(p => p.Variants)
-                .HasField("_variants");
+                .HasField("_variants")
+                .UsePropertyAccessMode(PropertyAccessMode.Field);
         }
     }
 }

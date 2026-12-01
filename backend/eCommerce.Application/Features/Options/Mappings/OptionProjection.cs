@@ -1,6 +1,5 @@
 ﻿using eCommerce.Application.Features.Options.DTOs;
-using eCommerce.Domain.Catalog.Options;
-using eCommerce.Domain.Metadata;
+using eCommerce.Domain.Options;
 
 namespace eCommerce.Application.Mapping
 {

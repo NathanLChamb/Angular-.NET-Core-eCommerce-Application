@@ -1,6 +1,7 @@
 ﻿using eCommerce.Application.Features.Options.DTOs;
 using eCommerce.Application.Interfaces.Queries;
 using eCommerce.Application.Shared;
+using eCommerce.Domain.Options;
 using eCommerce.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
@@ -63,6 +64,34 @@ namespace eCommerce.Infrastructure.Queries
                     }).ToList()
                 })
                 .FirstOrDefaultAsync(ct);
+        }
+
+        public async Task<IReadOnlyCollection<Option>> GetByIdsAsync(
+            IEnumerable<int> ids,
+            CancellationToken ct)
+        {
+            ArgumentNullException.ThrowIfNull(ids);
+
+            var optionIds = ids.Distinct().ToList();
+
+            return await _context.Options
+                .AsNoTracking()
+                .Where(o => optionIds.Contains(o.Id))
+                .Include(o => o.Values)
+                .ToListAsync(ct);
+        }
+
+        public async Task<bool> NameIsDuplicateAsync(
+            string name,
+            int? excludeOptionId = null)
+        {
+            var query = _context.Options
+                .Where(o => o.Name == name);
+
+            if (excludeOptionId.HasValue)
+                query = query.Where(o => o.Id != excludeOptionId.Value);
+
+            return await query.AnyAsync();
         }
     }
 }

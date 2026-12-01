@@ -1,21 +1,19 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using eCommerce.Domain.Metadata;
 using eCommerce.Application.Interfaces;
 using eCommerce.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using eCommerce.Domain.Order;
-using eCommerce.Domain.Catalog.Products;
-using eCommerce.Domain.Catalog.ProductVariants;
-using eCommerce.Domain.Catalog.Options;
-using eCommerce.Domain.Catalog.Categories;
 using eCommerce.Domain.Carts;
+using eCommerce.Domain.Categories;
+using eCommerce.Domain.Options;
+using eCommerce.Domain.Products;
+using eCommerce.Domain.Products.ProductVariants;
 
 namespace eCommerce.Infrastructure.Persistence
 {
     public class eCommerceContext(
         DbContextOptions<eCommerceContext> options)
         : IdentityDbContext<ApplicationUser>(options), 
-        IeCommerceContext, 
         IUnitOfWork
     {
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -34,7 +32,5 @@ namespace eCommerce.Infrastructure.Persistence
         public DbSet<CartItem> CartItems { get; set; }
         public DbSet<Order> Orders { get; set; }
         public DbSet<OrderItem> OrderItems { get; set; }
-        public DbSet<CatalogAttribute> CatalogAttributes { get; set; }
-        public DbSet<ProductCatalogAttribute> ProductCatalogAttributes { get; set; }
     }
 }

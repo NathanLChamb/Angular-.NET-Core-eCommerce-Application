@@ -1,5 +1,4 @@
-﻿using eCommerce.Domain.Catalog.Options;
-using eCommerce.Domain.Metadata;
+﻿using eCommerce.Domain.Options;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

@@ -1,5 +1,5 @@
 ﻿using eCommerce.Application.Features.Categories.DTOs;
-using eCommerce.Domain.Catalog.Categories;
+using eCommerce.Domain.Categories;
 
 namespace eCommerce.Application.Features.Categories.Mappings
 {

@@ -3,7 +3,7 @@ using eCommerce.Application.Features.Orders.DTOs;
 using eCommerce.Application.Interfaces;
 using eCommerce.Application.Interfaces.Queries;
 using eCommerce.Application.Interfaces.Repositories;
-using eCommerce.Domain.Catalog.ProductVariants.ProductVariantValueObjects;
+using eCommerce.Domain.Products.ProductVariants.ValueObjects;
 using MediatR;
 
 namespace eCommerce.Application.Features.Orders.Commands.CancelOrder

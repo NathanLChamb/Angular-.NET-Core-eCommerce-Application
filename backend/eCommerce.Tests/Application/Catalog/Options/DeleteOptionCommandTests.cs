@@ -1,8 +1,7 @@
 ﻿using eCommerce.Application.Features.Options.Commands.DeleteOption;
 using eCommerce.Application.Interfaces;
 using eCommerce.Application.Interfaces.Repositories;
-using eCommerce.Domain.Catalog.Categories;
-using eCommerce.Domain.Catalog.Options;
+using eCommerce.Domain.Options;
 using FakeItEasy;
 
 namespace eCommerce.Tests.Application.Catalog.Options

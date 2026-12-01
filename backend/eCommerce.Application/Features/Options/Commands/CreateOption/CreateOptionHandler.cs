@@ -3,29 +3,29 @@ using eCommerce.Application.Interfaces;
 using eCommerce.Application.Interfaces.Queries;
 using eCommerce.Application.Interfaces.Repositories;
 using eCommerce.Application.Mapping;
-using eCommerce.Domain.Catalog.Options;
+using eCommerce.Domain.Options;
 using MediatR;
 
 namespace eCommerce.Application.Features.Options.Commands.CreateOption
 {
-    public class CreateOptionHandler : IRequestHandler<CreateOptionCommand, OptionResponse>
+    public class CreateOptionHandler(
+        IOptionRepository options, 
+        IOptionQueries queries,
+        IUnitOfWork unitOfWork) 
+        : IRequestHandler<CreateOptionCommand, OptionResponse>
     {
-        private readonly IOptionRepository _options;
-        private readonly IUnitOfWork _unitOfWork;
-        public CreateOptionHandler(IOptionRepository options, IUnitOfWork unitOfWork)
-        {
-            _options = options;
-            _unitOfWork = unitOfWork;
-        }
+        private readonly IOptionRepository _options = options;
+        private readonly IOptionQueries _queries = queries;
+        private readonly IUnitOfWork _unitOfWork = unitOfWork;
 
         public async Task<OptionResponse> Handle(CreateOptionCommand request, CancellationToken ct)
         {
             var option = new Option(request.Name);
+            option.AddValues(request.OptionValues);
 
-            foreach (var value in request.OptionValues)
-            {
-                option.AddValue(new OptionValue(value));
-            }
+            if (await _queries.NameIsDuplicateAsync(request.Name))
+                throw new InvalidOperationException(
+                    "An option with this name already exists");
 
             await _options.AddAsync(option, ct);
             await _unitOfWork.SaveChangesAsync(ct);

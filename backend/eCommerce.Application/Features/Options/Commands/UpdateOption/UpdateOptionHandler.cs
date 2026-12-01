@@ -1,49 +1,32 @@
 ﻿using eCommerce.Application.Exceptions;
 using eCommerce.Application.Interfaces;
+using eCommerce.Application.Interfaces.Queries;
 using eCommerce.Application.Interfaces.Repositories;
-using eCommerce.Domain.Catalog.Options;
 using MediatR;
 
 namespace eCommerce.Application.Features.Options.Commands.UpdateOption
 {
-    public class UpdateOptionHandler : IRequestHandler<UpdateOptionCommand>
+    public class UpdateOptionHandler(
+        IOptionRepository options,
+        IOptionQueries queries,
+        IUnitOfWork unitOfWork) 
+        : IRequestHandler<UpdateOptionCommand>
     {
-        private readonly IOptionRepository _options;
-        private readonly IUnitOfWork _unitOfWork;
-        public UpdateOptionHandler(IOptionRepository options, IUnitOfWork unitOfWork)
-        {
-            _options = options;
-            _unitOfWork = unitOfWork;
-        }
+        private readonly IOptionRepository _options = options;
+        private readonly IOptionQueries _queries = queries;
+        private readonly IUnitOfWork _unitOfWork = unitOfWork;
 
         public async Task Handle(UpdateOptionCommand request, CancellationToken ct)
         {
-            var option = await _options.GetByIdAsync(request.Id, ct);
-            if (option == null) throw new NotFoundException("Option for update not found");
+            var option = await _options.GetByIdAsync(request.Id, ct)
+                ?? throw new NotFoundException(
+                    "Option for update not found from provided ID");
 
-            if (request.Name != null) option.Rename(request.Name);
+            if (await _queries.NameIsDuplicateAsync(request.Name, request.Id))
+                throw new InvalidOperationException(
+                    "An option with this name already exists");
 
-            var requestedIds = request.OptionValues
-                .Where(ov => ov.Id.HasValue)
-                .Select(ov => ov.Id!.Value)
-                .ToHashSet();
-
-            foreach (var existingValue in option.Values.ToList())
-            {
-                if (!requestedIds.Contains(existingValue.Id))
-                    option.RemoveValue(existingValue);
-            }
-
-            foreach (var requestedValue in request.OptionValues)
-            {
-                if (!requestedValue.Id.HasValue)
-                {
-                    option.AddValue(new OptionValue(requestedValue.Value));
-                    continue;
-                }
-
-                option.RenameValue(requestedValue.Id.Value, requestedValue.Value);
-            }
+            option.UpdateValues(request.OptionValues.Select(v => (v.Id, v.Value)).ToList());
 
             await _unitOfWork.SaveChangesAsync(ct);
         }

@@ -1,7 +1,8 @@
 ﻿using eCommerce.Application.Features.Categories.Commands.CreateCategory;
 using eCommerce.Application.Interfaces;
+using eCommerce.Application.Interfaces.Queries;
 using eCommerce.Application.Interfaces.Repositories;
-using eCommerce.Domain.Catalog.Categories;
+using eCommerce.Domain.Categories;
 using FakeItEasy;
 
 namespace eCommerce.Tests.Application.Catalog.Categories
@@ -9,16 +10,19 @@ namespace eCommerce.Tests.Application.Catalog.Categories
     public class CreateCategoryCommandTests
     {
         private readonly ICategoryRepository _repository;
+        private readonly ICategoryQueries _queries;
         private readonly IUnitOfWork _unitOfWork;
         private readonly CreateCategoryHandler _handler;
 
         public CreateCategoryCommandTests()
         {
             _repository = A.Fake<ICategoryRepository>();
+            _queries = A.Fake<ICategoryQueries>();
             _unitOfWork = A.Fake<IUnitOfWork>();
 
             _handler = new CreateCategoryHandler(
                 _repository,
+                _queries,
                 _unitOfWork);
         }
 

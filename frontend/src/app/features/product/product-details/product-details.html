@@ -25,7 +25,7 @@
         <section class="option-group">
             <h3>{{ option.name }}</h3>
             <div class="option-values">
-            @for (value of option.optionValues; track value.id) {
+            @for (value of getAvailableOptionValues(option.id, result); track value.id) {
                 @if (option.name.toLowerCase() === 'color') {
                 <button type="button" class="color-swatch"
                     [class.selected]="isSelected(option.id, value.id)"

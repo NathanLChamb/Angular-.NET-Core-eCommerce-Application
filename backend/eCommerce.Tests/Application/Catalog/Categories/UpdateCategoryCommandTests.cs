@@ -1,8 +1,9 @@
 ﻿using eCommerce.Application.Exceptions;
 using eCommerce.Application.Features.Categories.Commands.UpdateCategory;
 using eCommerce.Application.Interfaces;
+using eCommerce.Application.Interfaces.Queries;
 using eCommerce.Application.Interfaces.Repositories;
-using eCommerce.Domain.Catalog.Categories;
+using eCommerce.Domain.Categories;
 using FakeItEasy;
 
 namespace eCommerce.Tests.Application.Catalog.Categories
@@ -10,15 +11,19 @@ namespace eCommerce.Tests.Application.Catalog.Categories
     public class UpdateCategoryCommandTests
     {
         private readonly ICategoryRepository _repository;
+        private readonly ICategoryQueries _queries;
         private readonly IUnitOfWork _unitOfWork;
         private readonly UpdateCategoryHandler _handler;
 
         public UpdateCategoryCommandTests()
         {
             _repository = A.Fake<ICategoryRepository>();
+            _queries = A.Fake<ICategoryQueries>();
+
             _unitOfWork = A.Fake<IUnitOfWork>();
             _handler = new UpdateCategoryHandler(
                 _repository,
+                _queries,
                 _unitOfWork);
         }
 

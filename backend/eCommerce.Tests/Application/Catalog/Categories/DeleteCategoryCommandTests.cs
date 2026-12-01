@@ -2,7 +2,7 @@
 using eCommerce.Application.Features.Categories.Commands.DeleteCategory;
 using eCommerce.Application.Interfaces;
 using eCommerce.Application.Interfaces.Repositories;
-using eCommerce.Domain.Catalog.Categories;
+using eCommerce.Domain.Categories;
 using FakeItEasy;
 
 namespace eCommerce.Tests.Application.Catalog.Categories

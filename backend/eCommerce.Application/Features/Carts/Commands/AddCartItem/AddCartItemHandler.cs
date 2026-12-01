@@ -4,7 +4,7 @@ using eCommerce.Application.Interfaces;
 using eCommerce.Application.Interfaces.Queries;
 using eCommerce.Application.Interfaces.Repositories;
 using eCommerce.Domain.Carts.ValueObjects;
-using eCommerce.Domain.Catalog.ProductVariants.ValueObjects;
+using eCommerce.Domain.Products.ProductVariants.ValueObjects;
 using MediatR;
 
 namespace eCommerce.Application.Features.Carts.Commands.AddCartItem

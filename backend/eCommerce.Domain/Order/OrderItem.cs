@@ -1,5 +1,5 @@
 ﻿using eCommerce.Domain.Carts.ValueObjects;
-using eCommerce.Domain.Catalog.ProductVariants.ValueObjects;
+using eCommerce.Domain.Products.ProductVariants.ValueObjects;
 
 namespace eCommerce.Domain.Order
 {

@@ -6,21 +6,25 @@ using MediatR;
 
 namespace eCommerce.Application.Features.Categories.Commands.UpdateCategory
 {
-    public class UpdateCategoryHandler : IRequestHandler<UpdateCategoryCommand>
+    public class UpdateCategoryHandler(
+        ICategoryRepository categories, 
+        ICategoryQueries queries,
+        IUnitOfWork unitOfWork) 
+        : IRequestHandler<UpdateCategoryCommand>
     {
-        private readonly ICategoryRepository _categories;
-        private readonly IUnitOfWork _unitOfWork;
-        public UpdateCategoryHandler(ICategoryRepository categories, IUnitOfWork unitOfWork)
-        {
-            _categories = categories;
-            _unitOfWork = unitOfWork;
-        }
+        private readonly ICategoryRepository _categories = categories;
+        private readonly ICategoryQueries _queries = queries;
+        private readonly IUnitOfWork _unitOfWork = unitOfWork;
 
         public async Task Handle(UpdateCategoryCommand request, CancellationToken ct)
         {
-            var category = await _categories.GetByIdAsync(request.Id, ct);
-            if (category == null) throw new NotFoundException(
-                "Category for update not found from provided ID");
+            var category = await _categories.GetByIdAsync(request.Id, ct)
+                ?? throw new NotFoundException(
+                    "Category for update not found from provided ID");
+
+            if (await _queries.NameIsDuplicateAsync(request.Name, request.Id))
+                throw new InvalidOperationException(
+                    "A category with this name already exists.");
 
             category.Rename(request.Name);
 

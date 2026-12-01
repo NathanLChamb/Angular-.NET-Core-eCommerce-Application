@@ -1,5 +1,5 @@
 ﻿using eCommerce.Domain.Carts;
-using eCommerce.Domain.Catalog.ProductVariants;
+using eCommerce.Domain.Products.ProductVariants;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

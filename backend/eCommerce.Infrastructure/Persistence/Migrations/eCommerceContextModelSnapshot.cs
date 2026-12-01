@@ -154,51 +154,6 @@ namespace eCommerce.Infrastructure.Persistence.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("ProductCategories", b =>
-                {
-                    b.Property<int>("ProductId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("CategoryId")
-                        .HasColumnType("integer");
-
-                    b.HasKey("ProductId", "CategoryId");
-
-                    b.HasIndex("CategoryId");
-
-                    b.ToTable("ProductCategories");
-                });
-
-            modelBuilder.Entity("ProductOptions", b =>
-                {
-                    b.Property<int>("ProductId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("OptionId")
-                        .HasColumnType("integer");
-
-                    b.HasKey("ProductId", "OptionId");
-
-                    b.HasIndex("OptionId");
-
-                    b.ToTable("ProductOptions");
-                });
-
-            modelBuilder.Entity("ProductVariantOptionValues", b =>
-                {
-                    b.Property<int>("ProductVariantId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("OptionValueId")
-                        .HasColumnType("integer");
-
-                    b.HasKey("ProductVariantId", "OptionValueId");
-
-                    b.HasIndex("OptionValueId");
-
-                    b.ToTable("ProductVariantOptionValues");
-                });
-
             modelBuilder.Entity("eCommerce.Domain.Carts.Cart", b =>
                 {
                     b.Property<int>("Id")
@@ -260,7 +215,7 @@ namespace eCommerce.Infrastructure.Persistence.Migrations
                     b.ToTable("CartItems");
                 });
 
-            modelBuilder.Entity("eCommerce.Domain.Catalog.Categories.Category", b =>
+            modelBuilder.Entity("eCommerce.Domain.Categories.Category", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -281,7 +236,7 @@ namespace eCommerce.Infrastructure.Persistence.Migrations
                     b.ToTable("Categories");
                 });
 
-            modelBuilder.Entity("eCommerce.Domain.Catalog.Options.Option", b =>
+            modelBuilder.Entity("eCommerce.Domain.Options.Option", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -302,7 +257,7 @@ namespace eCommerce.Infrastructure.Persistence.Migrations
                     b.ToTable("Options");
                 });
 
-            modelBuilder.Entity("eCommerce.Domain.Catalog.Options.OptionValue", b =>
+            modelBuilder.Entity("eCommerce.Domain.Options.OptionValue", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -326,92 +281,6 @@ namespace eCommerce.Infrastructure.Persistence.Migrations
                     b.HasIndex("OptionId");
 
                     b.ToTable("OptionValues");
-                });
-
-            modelBuilder.Entity("eCommerce.Domain.Catalog.ProductVariants.ProductVariant", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("ProductId")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("Sku")
-                        .IsRequired()
-                        .HasMaxLength(64)
-                        .HasColumnType("character varying(64)")
-                        .HasColumnName("Sku");
-
-                    b.Property<int>("StockQuantity")
-                        .HasColumnType("integer")
-                        .HasColumnName("StockQuantity");
-
-                    b.Property<uint>("Version")
-                        .IsConcurrencyToken()
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("xid")
-                        .HasColumnName("xmin");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ProductId", "Sku")
-                        .IsUnique();
-
-                    b.ToTable("ProductVariants");
-                });
-
-            modelBuilder.Entity("eCommerce.Domain.Catalog.Products.Product", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Products");
-                });
-
-            modelBuilder.Entity("eCommerce.Domain.Catalog.Products.ProductCatalogAttribute", b =>
-                {
-                    b.Property<int>("ProductId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("CatalogAttributeId")
-                        .HasColumnType("integer");
-
-                    b.HasKey("ProductId", "CatalogAttributeId");
-
-                    b.HasIndex("CatalogAttributeId");
-
-                    b.ToTable("ProductCatalogAttributes");
-                });
-
-            modelBuilder.Entity("eCommerce.Domain.Metadata.CatalogAttribute", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
-
-                    b.Property<string>("Value")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("CatalogAttributes");
                 });
 
             modelBuilder.Entity("eCommerce.Domain.Order.Order", b =>
@@ -471,6 +340,66 @@ namespace eCommerce.Infrastructure.Persistence.Migrations
                     b.HasIndex("OrderId", "ProductVariantId");
 
                     b.ToTable("OrderItems");
+                });
+
+            modelBuilder.Entity("eCommerce.Domain.Products.Product", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.PrimitiveCollection<int[]>("CategoryIds")
+                        .IsRequired()
+                        .HasColumnType("integer[]");
+
+                    b.PrimitiveCollection<int[]>("OptionIds")
+                        .IsRequired()
+                        .HasColumnType("integer[]");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Products");
+                });
+
+            modelBuilder.Entity("eCommerce.Domain.Products.ProductVariants.ProductVariant", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.PrimitiveCollection<int[]>("OptionValueIds")
+                        .IsRequired()
+                        .HasColumnType("integer[]");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Sku")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("Sku");
+
+                    b.Property<int>("StockQuantity")
+                        .HasColumnType("integer")
+                        .HasColumnName("StockQuantity");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId", "Sku")
+                        .IsUnique();
+
+                    b.ToTable("ProductVariants");
                 });
 
             modelBuilder.Entity("eCommerce.Infrastructure.Identity.ApplicationUser", b =>
@@ -592,51 +521,6 @@ namespace eCommerce.Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("ProductCategories", b =>
-                {
-                    b.HasOne("eCommerce.Domain.Catalog.Categories.Category", null)
-                        .WithMany()
-                        .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("eCommerce.Domain.Catalog.Products.Product", null)
-                        .WithMany()
-                        .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("ProductOptions", b =>
-                {
-                    b.HasOne("eCommerce.Domain.Catalog.Options.Option", null)
-                        .WithMany()
-                        .HasForeignKey("OptionId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("eCommerce.Domain.Catalog.Products.Product", null)
-                        .WithMany()
-                        .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("ProductVariantOptionValues", b =>
-                {
-                    b.HasOne("eCommerce.Domain.Catalog.Options.OptionValue", null)
-                        .WithMany()
-                        .HasForeignKey("OptionValueId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("eCommerce.Domain.Catalog.ProductVariants.ProductVariant", null)
-                        .WithMany()
-                        .HasForeignKey("ProductVariantId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
             modelBuilder.Entity("eCommerce.Domain.Carts.CartItem", b =>
                 {
                     b.HasOne("eCommerce.Domain.Carts.Cart", null)
@@ -645,7 +529,7 @@ namespace eCommerce.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("eCommerce.Domain.Catalog.ProductVariants.ProductVariant", null)
+                    b.HasOne("eCommerce.Domain.Products.ProductVariants.ProductVariant", null)
                         .WithMany()
                         .HasForeignKey("ProductVariantId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -678,7 +562,7 @@ namespace eCommerce.Infrastructure.Persistence.Migrations
                                 .HasForeignKey("CartItemId");
                         });
 
-                    b.OwnsOne("eCommerce.Domain.Catalog.ProductVariants.ValueObjects.Price", "UnitPrice", b1 =>
+                    b.OwnsOne("eCommerce.Domain.Products.ProductVariants.ValueObjects.Price", "UnitPrice", b1 =>
                         {
                             b1.Property<int>("CartItemId")
                                 .HasColumnType("integer");
@@ -703,133 +587,13 @@ namespace eCommerce.Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("eCommerce.Domain.Catalog.Options.OptionValue", b =>
+            modelBuilder.Entity("eCommerce.Domain.Options.OptionValue", b =>
                 {
-                    b.HasOne("eCommerce.Domain.Catalog.Options.Option", null)
+                    b.HasOne("eCommerce.Domain.Options.Option", null)
                         .WithMany("Values")
                         .HasForeignKey("OptionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-                });
-
-            modelBuilder.Entity("eCommerce.Domain.Catalog.ProductVariants.ProductVariant", b =>
-                {
-                    b.HasOne("eCommerce.Domain.Catalog.Products.Product", null)
-                        .WithMany("Variants")
-                        .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.OwnsOne("eCommerce.Domain.Catalog.ProductVariants.ValueObjects.Price", "Price", b1 =>
-                        {
-                            b1.Property<int>("ProductVariantId")
-                                .HasColumnType("integer");
-
-                            b1.Property<decimal>("Amount")
-                                .HasPrecision(18, 2)
-                                .HasColumnType("numeric(18,2)")
-                                .HasColumnName("Price");
-
-                            b1.HasKey("ProductVariantId");
-
-                            b1.ToTable("ProductVariants");
-
-                            b1.WithOwner()
-                                .HasForeignKey("ProductVariantId");
-                        });
-
-                    b.OwnsMany("eCommerce.Domain.Catalog.ProductVariants.ValueObjects.Picture", "Pictures", b1 =>
-                        {
-                            b1.Property<int>("ProductVariantId");
-
-                            b1.Property<int>("__synthesizedOrdinal")
-                                .ValueGeneratedOnAdd();
-
-                            b1.Property<string>("Location")
-                                .IsRequired();
-
-                            b1.Property<string>("Role")
-                                .IsRequired();
-
-                            b1.HasKey("ProductVariantId", "__synthesizedOrdinal");
-
-                            b1.ToTable("ProductVariants");
-
-                            b1
-                                .ToJson("Pictures")
-                                .HasColumnType("jsonb");
-
-                            b1.WithOwner()
-                                .HasForeignKey("ProductVariantId");
-                        });
-
-                    b.Navigation("Pictures");
-
-                    b.Navigation("Price")
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("eCommerce.Domain.Catalog.Products.Product", b =>
-                {
-                    b.OwnsOne("eCommerce.Domain.Catalog.Products.ProductValueObjects.Description", "Description", b1 =>
-                        {
-                            b1.Property<int>("ProductId")
-                                .HasColumnType("integer");
-
-                            b1.Property<string>("Value")
-                                .HasColumnType("text")
-                                .HasColumnName("Description");
-
-                            b1.HasKey("ProductId");
-
-                            b1.ToTable("Products");
-
-                            b1.WithOwner()
-                                .HasForeignKey("ProductId");
-                        });
-
-                    b.OwnsOne("eCommerce.Domain.Catalog.Products.ProductValueObjects.Name", "Name", b1 =>
-                        {
-                            b1.Property<int>("ProductId")
-                                .HasColumnType("integer");
-
-                            b1.Property<string>("Value")
-                                .IsRequired()
-                                .HasColumnType("text")
-                                .HasColumnName("Name");
-
-                            b1.HasKey("ProductId");
-
-                            b1.ToTable("Products");
-
-                            b1.WithOwner()
-                                .HasForeignKey("ProductId");
-                        });
-
-                    b.Navigation("Description")
-                        .IsRequired();
-
-                    b.Navigation("Name")
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("eCommerce.Domain.Catalog.Products.ProductCatalogAttribute", b =>
-                {
-                    b.HasOne("eCommerce.Domain.Metadata.CatalogAttribute", "CatalogAttribute")
-                        .WithMany("ProductCatalogAttributes")
-                        .HasForeignKey("CatalogAttributeId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("eCommerce.Domain.Catalog.Products.Product", "Product")
-                        .WithMany("ProductCatalogAttributes")
-                        .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("CatalogAttribute");
-
-                    b.Navigation("Product");
                 });
 
             modelBuilder.Entity("eCommerce.Domain.Order.Order", b =>
@@ -889,7 +653,7 @@ namespace eCommerce.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("eCommerce.Domain.Catalog.ProductVariants.ProductVariant", null)
+                    b.HasOne("eCommerce.Domain.Products.ProductVariants.ProductVariant", null)
                         .WithMany()
                         .HasForeignKey("ProductVariantId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -924,7 +688,7 @@ namespace eCommerce.Infrastructure.Persistence.Migrations
                                 .HasForeignKey("OrderItemId");
                         });
 
-                    b.OwnsOne("eCommerce.Domain.Catalog.ProductVariants.ValueObjects.Price", "UnitPrice", b1 =>
+                    b.OwnsOne("eCommerce.Domain.Products.ProductVariants.ValueObjects.Price", "UnitPrice", b1 =>
                         {
                             b1.Property<int>("OrderItemId")
                                 .HasColumnType("integer");
@@ -949,31 +713,125 @@ namespace eCommerce.Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("eCommerce.Domain.Products.Product", b =>
+                {
+                    b.OwnsOne("eCommerce.Domain.Products.ProductValueObjects.Description", "Description", b1 =>
+                        {
+                            b1.Property<int>("ProductId")
+                                .HasColumnType("integer");
+
+                            b1.Property<string>("Value")
+                                .HasColumnType("text")
+                                .HasColumnName("Description");
+
+                            b1.HasKey("ProductId");
+
+                            b1.ToTable("Products");
+
+                            b1.WithOwner()
+                                .HasForeignKey("ProductId");
+                        });
+
+                    b.OwnsOne("eCommerce.Domain.Products.ProductValueObjects.Name", "Name", b1 =>
+                        {
+                            b1.Property<int>("ProductId")
+                                .HasColumnType("integer");
+
+                            b1.Property<string>("Value")
+                                .IsRequired()
+                                .HasColumnType("text")
+                                .HasColumnName("Name");
+
+                            b1.HasKey("ProductId");
+
+                            b1.ToTable("Products");
+
+                            b1.WithOwner()
+                                .HasForeignKey("ProductId");
+                        });
+
+                    b.Navigation("Description")
+                        .IsRequired();
+
+                    b.Navigation("Name")
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("eCommerce.Domain.Products.ProductVariants.ProductVariant", b =>
+                {
+                    b.HasOne("eCommerce.Domain.Products.Product", null)
+                        .WithMany("Variants")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.OwnsOne("eCommerce.Domain.Products.ProductVariants.ValueObjects.Price", "Price", b1 =>
+                        {
+                            b1.Property<int>("ProductVariantId")
+                                .HasColumnType("integer");
+
+                            b1.Property<decimal>("Amount")
+                                .HasPrecision(18, 2)
+                                .HasColumnType("numeric(18,2)")
+                                .HasColumnName("Price");
+
+                            b1.HasKey("ProductVariantId");
+
+                            b1.ToTable("ProductVariants");
+
+                            b1.WithOwner()
+                                .HasForeignKey("ProductVariantId");
+                        });
+
+                    b.OwnsMany("eCommerce.Domain.Products.ProductVariants.ValueObjects.Picture", "Pictures", b1 =>
+                        {
+                            b1.Property<int>("ProductVariantId");
+
+                            b1.Property<int>("__synthesizedOrdinal")
+                                .ValueGeneratedOnAdd();
+
+                            b1.Property<string>("Location")
+                                .IsRequired();
+
+                            b1.Property<string>("Role")
+                                .IsRequired();
+
+                            b1.HasKey("ProductVariantId", "__synthesizedOrdinal");
+
+                            b1.ToTable("ProductVariants");
+
+                            b1
+                                .ToJson("Pictures")
+                                .HasColumnType("jsonb");
+
+                            b1.WithOwner()
+                                .HasForeignKey("ProductVariantId");
+                        });
+
+                    b.Navigation("Pictures");
+
+                    b.Navigation("Price")
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("eCommerce.Domain.Carts.Cart", b =>
                 {
                     b.Navigation("Items");
                 });
 
-            modelBuilder.Entity("eCommerce.Domain.Catalog.Options.Option", b =>
+            modelBuilder.Entity("eCommerce.Domain.Options.Option", b =>
                 {
                     b.Navigation("Values");
-                });
-
-            modelBuilder.Entity("eCommerce.Domain.Catalog.Products.Product", b =>
-                {
-                    b.Navigation("ProductCatalogAttributes");
-
-                    b.Navigation("Variants");
-                });
-
-            modelBuilder.Entity("eCommerce.Domain.Metadata.CatalogAttribute", b =>
-                {
-                    b.Navigation("ProductCatalogAttributes");
                 });
 
             modelBuilder.Entity("eCommerce.Domain.Order.Order", b =>
                 {
                     b.Navigation("Items");
+                });
+
+            modelBuilder.Entity("eCommerce.Domain.Products.Product", b =>
+                {
+                    b.Navigation("Variants");
                 });
 #pragma warning restore 612, 618
         }
